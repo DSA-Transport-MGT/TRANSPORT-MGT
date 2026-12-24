@@ -20,12 +20,12 @@ AddisRoute is a C++17 console application for managing vehicles, drivers, routes
 ### Core
 
 * Module | Functionality
-# Vehicle management : Add, update, delete, view and search vehicles; track capacity, status and mileage
-# Driver management : Add, update, delete, view and search drivers; check availability and trip history
-# Routes and trips : Manage stations and routes; schedule trips with a vehicle and driver
-# Bus search : Find trips by source and destination, with distance, fare and availability
-# Passenger bookings : Book, modify and cancel reservations; allocate seats; maintain waiting lists
-# Reports : Totals, revenue, trip status, frequent routes and vehicle utilization
+  - Vehicle management : Add, update, delete, view and search vehicles; track capacity, status and mileage
+  - Driver management : Add, update, delete, view and search drivers; check availability and trip history
+  - Routes and trips : Manage stations and routes; schedule trips with a vehicle and driver
+  - Bus search : Find trips by source and destination, with distance, fare and availability
+  - Passenger bookings : Book, modify and cancel reservations; allocate seats; maintain waiting lists
+  - Reports : Totals, revenue, trip status, frequent routes and vehicle utilization
 
 ### Extensions
 
@@ -39,36 +39,36 @@ AddisRoute is a C++17 console application for managing vehicles, drivers, routes
 ## Data Structures
 
 * Structure | Use
-# Dynamic array : Vehicle records
-# Singly linked list : Driver records
-# Stack : Undo history
-# Queue : Waiting list
-# Circular queue : Boarding line
-# Binary search tree : Ordered index of vehicle IDs
-# Hash table : Fast lookup by ID
-# Graph (adjacency list) : Station network
-# Min heap / priority queue : Priority requests and trips
+  - Dynamic array : Vehicle records
+  - Singly linked list : Driver records
+  - Stack : Undo history
+  - Queue : Waiting list
+  - Circular queue : Boarding line
+  - Binary search tree : Ordered index of vehicle IDs
+  - Hash table : Fast lookup by ID
+  - Graph (adjacency list) : Station network
+  - Min heap / priority queue : Priority requests and trips
 
 ## Algorithms
 
 * Algorithm | Use | Time complexity
-# Linear search : Find a driver in an unsorted list | O(n)
-# Binary search : Search a sorted collection | O(log n)
-# Bubble / selection / insertion sort : Sort small record sets | O(n²) average and worst
-# Merge sort : Sort large reports and passenger lists | O(n log n)
-# BFS : Fewest-stop path | O(V + E)
-# DFS : Network reachability | O(V + E)
-# Dijkstra : Shortest-distance path (nonnegative weights) | O((V + E) log V)
+  - Linear search : Find a driver in an unsorted list | O(n)
+  - Binary search : Search a sorted collection | O(log n)
+  - Bubble / selection / insertion sort : Sort small record sets | O(n²) average and worst
+  - Merge sort : Sort large reports and passenger lists | O(n log n)
+  - BFS : Fewest-stop path | O(V + E)
+  - DFS : Network reachability | O(V + E)
+  - Dijkstra : Shortest-distance path (nonnegative weights) | O((V + E) log V)
 
 *V = stations, E = connections.* Hash table lookup is O(1) on average and O(n) in the worst case. BST operations are O(log n) on average when reasonably balanced and O(n) in the worst case.
 
 ## Architecture
 
 * Layer | Responsibility
-# Console UI : Menus, input, validation prompts and output
-# Services : Business rules
-# Data structures : Custom containers and algorithms
-# Storage : Loading, saving, backup and restore
+  - Console UI : Menus, input, validation prompts and output
+  - Services : Business rules
+  - Data structures : Custom containers and algorithms
+  - Storage : Loading, saving, backup and restore
 
 The vehicle array owns the vehicle records. The hash table and BST are only indexes, and are updated whenever a record changes.
 
@@ -149,25 +149,25 @@ Records are loaded from `data/` at startup and saved after each successful chang
 ## Testing
 
 * Test case | Expected result
-# Add a duplicate vehicle or driver ID : Rejected
-# Search for a missing record : "Not found" message
-# Assign a vehicle under maintenance : Rejected
-# Assign overlapping trips : Rejected
-# Book an occupied seat : Rejected, or another seat offered
-# Book a full trip : Passenger joins the waiting list
-# Cancel a confirmed booking : Seat released and waiting list processed
-# Search between disconnected stations : "No route exists" message
-# Restart after saving : Records restored
+  - Add a duplicate vehicle or driver ID : Rejected
+  - Search for a missing record : "Not found" message
+  - Assign a vehicle under maintenance : Rejected
+  - Assign overlapping trips : Rejected
+  - Book an occupied seat : Rejected, or another seat offered
+  - Book a full trip : Passenger joins the waiting list
+  - Cancel a confirmed booking : Seat released and waiting list processed
+  - Search between disconnected stations : "No route exists" message
+  - Restart after saving : Records restored
 
 ## Team
 
 * Member | Name | Responsibility
-# 1 : _TBD_ | Vehicles and maintenance
-# 2 : _TBD_ | Drivers and passengers
-# 3 : _TBD_ | Stations, routes and trips
-# 4 : _TBD_ | Navigation and shortest paths
-# 5 : _TBD_ | Bookings and seat allocation
-# 6 : _TBD_ | Reports, storage and integration
+  - 1 : _TBD_ | Vehicles and maintenance
+  - 2 : _TBD_ | Drivers and passengers
+  - 3 : _TBD_ | Stations, routes and trips
+  - 4 : _TBD_ | Navigation and shortest paths
+  - 5 : _TBD_ | Bookings and seat allocation
+  - 6 : _TBD_ | Reports, storage and integration
 
 ## Contributing
 
