@@ -1,5 +1,7 @@
 # AddisRoute
-
+<p align="center">
+  <img src="logo.png" alt="AddisRoute logo" width="300">
+</p>
 **Advanced Transport Management System**
 
 AddisRoute is a C++17 console application for managing vehicles, drivers, routes, trips, passenger bookings and transport reports. It uses custom data structures and algorithms to solve management and route-planning problems.
