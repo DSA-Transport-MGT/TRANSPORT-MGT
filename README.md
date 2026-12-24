@@ -1,6 +1,6 @@
 # AddisRoute
 <p align="center">
-  <img src="logo.png" alt="AddisRoute logo" width="300">
+  <img src="Logo.png" alt="AddisRoute logo" width="300">
 </p>
 **Advanced Transport Management System**
 
