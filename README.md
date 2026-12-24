@@ -12,7 +12,7 @@ AddisRoute is a C++17 console application for managing vehicles, drivers, routes
 - Manage bookings, seat allocation and waiting lists
 - Find shortest-distance and fewest-stop routes
 - Detect vehicle, driver and booking conflicts
-- Save records to files and reload them on restart
+- Save records in an SQLite database and reload them on restart
 - Generate operational and financial reports
 
 ## Features
@@ -68,7 +68,7 @@ AddisRoute is a C++17 console application for managing vehicles, drivers, routes
   - Console UI : Menus, input, validation prompts and output
   - Services : Business rules
   - Data structures : Custom containers and algorithms
-  - Storage : Loading, saving, backup and restore
+  - Storage : SQLite queries, backup and restore
 
 The vehicle array owns the vehicle records. The hash table and BST are only indexes, and are updated whenever a record changes.
 
@@ -85,6 +85,10 @@ AddisRoute/
 │   ├── storage/
 │   └── ui/
 ├── src/
+├── database/
+│   └── schema.sql
+├── third_party/
+│   └── sqlite/
 ├── data/
 ├── backups/
 ├── tests/
@@ -97,6 +101,7 @@ AddisRoute/
 
 - A C++17 compiler (GCC, Clang or MSVC)
 - Git
+- SQLite: put `sqlite3.c` and `sqlite3.h` from the amalgamation on sqlite.org in `third_party/sqlite/`
 
 ### Build and run
 
@@ -105,7 +110,8 @@ From the project root, using GCC:
 ```bash
 git clone <repository-url>
 cd AddisRoute
-g++ -std=c++17 -Iinclude main.cpp src/*.cpp -o addisroute
+gcc -c third_party/sqlite/sqlite3.c -o sqlite3.o
+g++ -std=c++17 -Iinclude -Ithird_party/sqlite main.cpp src/*.cpp sqlite3.o -o addisroute
 ./addisroute
 ```
 
@@ -129,9 +135,7 @@ Enter a number to open a module's submenu.
 
 ## Data Storage
 
-Records are loaded from `data/` at startup and saved after each successful change:
-
-`vehicles.txt`, `drivers.txt`, `passengers.txt`, `stations.txt`, `routes.txt`, `trips.txt`, `bookings.txt`, `payments.txt`, `maintenance.txt`
+Records are stored in `data/addisroute.db` (SQLite). The tables are defined in `database/schema.sql`. At startup, records are loaded from the database into the custom data structures, and each successful change is saved back.
 
 ## Business Rules
 
